@@ -1,0 +1,17 @@
+{
+  "name": "mindoo-shopping-service",
+  "version": "0.0.1",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "node server.ts",
+    "check": "tsc"
+  },
+  "dependencies": {
+    "mindoodb-node": "file:.."
+  },
+  "devDependencies": {
+    "@types/node": "^22.18.0",
+    "typescript": "^6.0.3"
+  }
+}
