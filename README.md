@@ -4,7 +4,7 @@ MindooDB is a database that people share: documents and files that are on the de
 through a server that cannot read them. This package has all of it for Node.js, with its own small library inside. No other
 program has to run on the device, and no account with anybody is needed.
 
-> **Early version.** Version 0.0.7 is for trying it out. Names may still change.
+> **Early version.** Version 0.0.8 is for trying it out. Names may still change.
 
 MindooDB has the [Apache License 2.0](LICENSE): apps with it can be sold, and need not be open. `THIRD-PARTY.txt` has the licences of what is
 built in, such as SQLCipher. Apps have to show these to people, usually on a page "Licences".
@@ -12,7 +12,7 @@ built in, such as SQLCipher. Apps have to show these to people, usually on a pag
 ## Add it to a program
 
 ```sh
-npm install "git+https://github.com/klehmann/mindoodb-sdk-node.git#0.0.7"
+npm install "git+https://github.com/klehmann/mindoodb-sdk-node.git#0.0.8"
 ```
 
 Node.js 22.12 or later on macOS (Apple silicon and Intel), Windows (x64), and Linux (x64 and arm64) with glibc 2.31 or later, such as the
@@ -34,7 +34,7 @@ const items = await list.query({ sortBy: [{ field: 'title' }] });
 console.log(items.length, items[0]?.fields.title);
 ```
 
-**[The guide](GUIDE.md)** goes on from here: a second person, sync, search, views, files, drafts.
+**[The guide](GUIDE.md)** goes on from here: a second person, sync, search, views, files, drafts, history, agents.
 
 ## The example
 
@@ -56,7 +56,7 @@ With `TEAM_SERVER` it asks to join the tenant of others at that server, and then
 - **One process** can use a directory at a time. With `cluster` or several containers, only one of them opens a tenant.
 - Everything runs on other threads; calls return promises and do not block your program.
 - The database runs inside of your process. Nothing else is started, and no port is opened unless you call `startDirect`.
-- The package has the libraries of all platforms, 163 MB together. In a container, you can delete the folders of the others in
+- The package has the libraries of all platforms, 165 MB together. In a container, you can delete the folders of the others in
   `node_modules/mindoodb-node/native`.
 - This is not the package `mindoodb`, which is written in TypeScript and has other classes. Both can sync with the same server. A directory
   of one cannot simply be opened by the other.
