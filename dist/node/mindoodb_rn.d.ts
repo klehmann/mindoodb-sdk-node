@@ -1,4 +1,4 @@
-import { type Cursor as UniffiCursor, type UniffiByteArray, type UniffiGcObject, type UniffiHandle, FfiConverterObject, UniffiAbstractObject, destructorGuardSymbol, pointerLiteralSymbol, uniffiTypeNameSymbol, variantOrdinalSymbol } from "@ubjs/core";
+import { type Cursor as UniffiCursor, type UniffiByteArray, type UniffiGcObject, type UniffiHandle, FfiConverterObject, UniffiAbstractObject, destructorGuardSymbol, pointerLiteralSymbol, uniffiTypeNameSymbol } from "@ubjs/core";
 /**
  * Asks to be let into a tenant. Returns a code to compare with the administrator. Then `enter`
  * until it returns something.
@@ -19,7 +19,7 @@ export declare function deleteAt(dir: string, asyncOpts_?: {
     signal: AbortSignal;
 }): Promise<void>;
 /**
- * Ends all `Changes`. For the start of the JavaScript: when an app loads it again, this library
+ * Ends all `Changes` and `Messages`. For the start of the JavaScript: when an app loads it again, this library
  * stays, and with it threads and connections that nobody can stop any more.
  */
 export declare function endAllChanges(): void;
@@ -232,49 +232,128 @@ export declare const SyncResult: Readonly<{
 export declare enum MindooError_Tags {
     Failed = "Failed"
 }
-export declare const MindooError: {
+export declare const MindooError: Readonly<{
+    instanceOf: (obj: any) => obj is MindooError;
     Failed: {
-        new (message: string): {
+        new (inner: {
+            reason: string;
+            kindName: string;
+            wait?: number;
+            attemptsLeft?: number;
+            isLocked: boolean;
+        }): {
             readonly tag: MindooError_Tags.Failed;
+            readonly inner: Readonly<{
+                reason: string;
+                kindName: string;
+                wait?: number;
+                attemptsLeft?: number;
+                isLocked: boolean;
+            }>;
             /**
              * @private
-             * This field is private and should not be used.
+             * This field is private and should not be used, use `tag` instead.
              */
-            readonly [uniffiTypeNameSymbol]: string;
-            /**
-             * @private
-             * This field is private and should not be used.
-             */
-            readonly [variantOrdinalSymbol]: 1;
+            readonly [uniffiTypeNameSymbol]: "MindooError";
             name: string;
             message: string;
             stack?: string;
             cause?: unknown;
         };
         isError(error: unknown): error is Error;
-        instanceOf(e: any): e is {
+        "new"(inner: {
+            reason: string;
+            kindName: string;
+            wait?: number;
+            attemptsLeft?: number;
+            isLocked: boolean;
+        }): {
             readonly tag: MindooError_Tags.Failed;
+            readonly inner: Readonly<{
+                reason: string;
+                kindName: string;
+                wait?: number;
+                attemptsLeft?: number;
+                isLocked: boolean;
+            }>;
             /**
              * @private
-             * This field is private and should not be used.
+             * This field is private and should not be used, use `tag` instead.
              */
-            readonly [uniffiTypeNameSymbol]: string;
-            /**
-             * @private
-             * This field is private and should not be used.
-             */
-            readonly [variantOrdinalSymbol]: 1;
+            readonly [uniffiTypeNameSymbol]: "MindooError";
             name: string;
             message: string;
             stack?: string;
             cause?: unknown;
         };
+        instanceOf(obj: any): obj is {
+            readonly tag: MindooError_Tags.Failed;
+            readonly inner: Readonly<{
+                reason: string;
+                kindName: string;
+                wait?: number;
+                attemptsLeft?: number;
+                isLocked: boolean;
+            }>;
+            /**
+             * @private
+             * This field is private and should not be used, use `tag` instead.
+             */
+            readonly [uniffiTypeNameSymbol]: "MindooError";
+            name: string;
+            message: string;
+            stack?: string;
+            cause?: unknown;
+        };
+        hasInner(obj: any): obj is {
+            readonly tag: MindooError_Tags.Failed;
+            readonly inner: Readonly<{
+                reason: string;
+                kindName: string;
+                wait?: number;
+                attemptsLeft?: number;
+                isLocked: boolean;
+            }>;
+            /**
+             * @private
+             * This field is private and should not be used, use `tag` instead.
+             */
+            readonly [uniffiTypeNameSymbol]: "MindooError";
+            name: string;
+            message: string;
+            stack?: string;
+            cause?: unknown;
+        };
+        getInner(obj: {
+            readonly tag: MindooError_Tags.Failed;
+            readonly inner: Readonly<{
+                reason: string;
+                kindName: string;
+                wait?: number;
+                attemptsLeft?: number;
+                isLocked: boolean;
+            }>;
+            /**
+             * @private
+             * This field is private and should not be used, use `tag` instead.
+             */
+            readonly [uniffiTypeNameSymbol]: "MindooError";
+            name: string;
+            message: string;
+            stack?: string;
+            cause?: unknown;
+        }): Readonly<{
+            reason: string;
+            kindName: string;
+            wait?: number;
+            attemptsLeft?: number;
+            isLocked: boolean;
+        }>;
         captureStackTrace(targetObject: object, constructorOpt?: Function): void;
         prepareStackTrace(err: Error, stackTraces: NodeJS.CallSite[]): any;
         stackTraceLimit: number;
     };
-    instanceOf: (e: any) => e is MindooError;
-};
+}>;
 export type MindooError = InstanceType<typeof MindooError['Failed']>;
 /**
  * Who can sync directly with this device.
@@ -429,6 +508,44 @@ export declare class FileWriter extends UniffiAbstractObject implements FileWrit
     static instanceOf(obj_: any): obj_ is FileWriter;
 }
 /**
+ * What others send to whoever uses a database right now.
+ */
+export interface MessagesLike {
+    /**
+     * Waits for the next one: a JSON object with `from`, `kind`, `data` and `at`. None after `stop`.
+     */
+    next(asyncOpts_?: {
+        signal: AbortSignal;
+    }): Promise<string | undefined>;
+    stop(asyncOpts_?: {
+        signal: AbortSignal;
+    }): Promise<void>;
+}
+/**
+ * @deprecated Use `MessagesLike` instead.
+ */
+export type MessagesInterface = MessagesLike;
+/**
+ * What others send to whoever uses a database right now.
+ */
+export declare class Messages extends UniffiAbstractObject implements MessagesLike {
+    readonly [uniffiTypeNameSymbol] = "Messages";
+    readonly [destructorGuardSymbol]: UniffiGcObject;
+    readonly [pointerLiteralSymbol]: UniffiHandle;
+    private constructor();
+    /**
+     * Waits for the next one: a JSON object with `from`, `kind`, `data` and `at`. None after `stop`.
+     */
+    next(asyncOpts_?: {
+        signal: AbortSignal;
+    }): Promise<string | undefined>;
+    stop(asyncOpts_?: {
+        signal: AbortSignal;
+    }): Promise<void>;
+    uniffiDestroy(): void;
+    static instanceOf(obj_: any): obj_ is Messages;
+}
+/**
  * A sync that is running.
  */
 export interface SyncRunLike {
@@ -546,6 +663,12 @@ export interface MindooLike {
         signal: AbortSignal;
     }): Promise<void>;
     /**
+     * The same for many documents, with few writes: `[{ "id": .., "update": .. }]`. Returns `{ "changed": .., "skipped": .. }`.
+     */
+    changeDocs(db: string, updates: string, asyncOpts_?: {
+        signal: AbortSignal;
+    }): Promise<string>;
+    /**
      * Of this device. The databases stay as they are.
      */
     changePassword(old: string, next: string, asyncOpts_?: {
@@ -725,6 +848,12 @@ export interface MindooLike {
         signal: AbortSignal;
     }): Promise<string>;
     /**
+     * What others send to whoever uses this database right now. `App::documents` sends it.
+     */
+    liveMessages(db: string, key: string | undefined, asyncOpts_?: {
+        signal: AbortSignal;
+    }): Promise<MessagesLike>;
+    /**
      * People, groups and rights: `{ "do": "members" }` and others, see `App::manage` in the core.
      */
     manage(request: string, asyncOpts_?: {
@@ -837,6 +966,12 @@ export interface MindooLike {
     undeleteDoc(db: string, id: string, asyncOpts_?: {
         signal: AbortSignal;
     }): Promise<void>;
+    /**
+     * For many documents: a JSON list of their ids. Returns the same as `change_docs`.
+     */
+    undeleteDocs(db: string, ids: string, asyncOpts_?: {
+        signal: AbortSignal;
+    }): Promise<string>;
     /**
      * Sets these fields and leaves the others alone. `null` takes one away.
      */
@@ -931,6 +1066,12 @@ export declare class Mindoo extends UniffiAbstractObject implements MindooLike {
         signal: AbortSignal;
     }): Promise<void>;
     /**
+     * The same for many documents, with few writes: `[{ "id": .., "update": .. }]`. Returns `{ "changed": .., "skipped": .. }`.
+     */
+    changeDocs(db: string, updates: string, asyncOpts_?: {
+        signal: AbortSignal;
+    }): Promise<string>;
+    /**
      * Of this device. The databases stay as they are.
      */
     changePassword(old: string, next: string, asyncOpts_?: {
@@ -1110,6 +1251,12 @@ export declare class Mindoo extends UniffiAbstractObject implements MindooLike {
         signal: AbortSignal;
     }): Promise<string>;
     /**
+     * What others send to whoever uses this database right now. `App::documents` sends it.
+     */
+    liveMessages(db: string, key: string | undefined, asyncOpts_?: {
+        signal: AbortSignal;
+    }): Promise<MessagesLike>;
+    /**
      * People, groups and rights: `{ "do": "members" }` and others, see `App::manage` in the core.
      */
     manage(request: string, asyncOpts_?: {
@@ -1223,6 +1370,12 @@ export declare class Mindoo extends UniffiAbstractObject implements MindooLike {
         signal: AbortSignal;
     }): Promise<void>;
     /**
+     * For many documents: a JSON list of their ids. Returns the same as `change_docs`.
+     */
+    undeleteDocs(db: string, ids: string, asyncOpts_?: {
+        signal: AbortSignal;
+    }): Promise<string>;
+    /**
      * Sets these fields and leaves the others alone. `null` takes one away.
      */
     updateDoc(db: string, id: string, fields: string, asyncOpts_?: {
@@ -1300,20 +1453,23 @@ declare const _default: Readonly<{
             lift(value: UniffiByteArray): LocalDatabase;
             lower(value: LocalDatabase, alloc: import("@ubjs/core").RustBufferAllocator): UniffiByteArray;
         };
+        FfiConverterTypeMessages: FfiConverterObject<MessagesLike>;
         FfiConverterTypeMindoo: FfiConverterObject<MindooLike>;
         FfiConverterTypeMindooError: {
             readFromCursor(c: UniffiCursor): {
                 readonly tag: MindooError_Tags.Failed;
+                readonly inner: Readonly<{
+                    reason: string;
+                    kindName: string;
+                    wait?: number;
+                    attemptsLeft?: number;
+                    isLocked: boolean;
+                }>;
                 /**
                  * @private
-                 * This field is private and should not be used.
+                 * This field is private and should not be used, use `tag` instead.
                  */
-                readonly [uniffiTypeNameSymbol]: string;
-                /**
-                 * @private
-                 * This field is private and should not be used.
-                 */
-                readonly [variantOrdinalSymbol]: 1;
+                readonly [uniffiTypeNameSymbol]: "MindooError";
                 name: string;
                 message: string;
                 stack?: string;
@@ -1321,16 +1477,18 @@ declare const _default: Readonly<{
             };
             writeIntoCursor(value: {
                 readonly tag: MindooError_Tags.Failed;
+                readonly inner: Readonly<{
+                    reason: string;
+                    kindName: string;
+                    wait?: number;
+                    attemptsLeft?: number;
+                    isLocked: boolean;
+                }>;
                 /**
                  * @private
-                 * This field is private and should not be used.
+                 * This field is private and should not be used, use `tag` instead.
                  */
-                readonly [uniffiTypeNameSymbol]: string;
-                /**
-                 * @private
-                 * This field is private and should not be used.
-                 */
-                readonly [variantOrdinalSymbol]: 1;
+                readonly [uniffiTypeNameSymbol]: "MindooError";
                 name: string;
                 message: string;
                 stack?: string;
@@ -1338,16 +1496,18 @@ declare const _default: Readonly<{
             }, c: UniffiCursor): void;
             allocationSize(value: {
                 readonly tag: MindooError_Tags.Failed;
+                readonly inner: Readonly<{
+                    reason: string;
+                    kindName: string;
+                    wait?: number;
+                    attemptsLeft?: number;
+                    isLocked: boolean;
+                }>;
                 /**
                  * @private
-                 * This field is private and should not be used.
+                 * This field is private and should not be used, use `tag` instead.
                  */
-                readonly [uniffiTypeNameSymbol]: string;
-                /**
-                 * @private
-                 * This field is private and should not be used.
-                 */
-                readonly [variantOrdinalSymbol]: 1;
+                readonly [uniffiTypeNameSymbol]: "MindooError";
                 name: string;
                 message: string;
                 stack?: string;
@@ -1355,16 +1515,18 @@ declare const _default: Readonly<{
             }): number;
             lift(value: UniffiByteArray): {
                 readonly tag: MindooError_Tags.Failed;
+                readonly inner: Readonly<{
+                    reason: string;
+                    kindName: string;
+                    wait?: number;
+                    attemptsLeft?: number;
+                    isLocked: boolean;
+                }>;
                 /**
                  * @private
-                 * This field is private and should not be used.
+                 * This field is private and should not be used, use `tag` instead.
                  */
-                readonly [uniffiTypeNameSymbol]: string;
-                /**
-                 * @private
-                 * This field is private and should not be used.
-                 */
-                readonly [variantOrdinalSymbol]: 1;
+                readonly [uniffiTypeNameSymbol]: "MindooError";
                 name: string;
                 message: string;
                 stack?: string;
@@ -1372,16 +1534,18 @@ declare const _default: Readonly<{
             };
             lower(value: {
                 readonly tag: MindooError_Tags.Failed;
+                readonly inner: Readonly<{
+                    reason: string;
+                    kindName: string;
+                    wait?: number;
+                    attemptsLeft?: number;
+                    isLocked: boolean;
+                }>;
                 /**
                  * @private
-                 * This field is private and should not be used.
+                 * This field is private and should not be used, use `tag` instead.
                  */
-                readonly [uniffiTypeNameSymbol]: string;
-                /**
-                 * @private
-                 * This field is private and should not be used.
-                 */
-                readonly [variantOrdinalSymbol]: 1;
+                readonly [uniffiTypeNameSymbol]: "MindooError";
                 name: string;
                 message: string;
                 stack?: string;

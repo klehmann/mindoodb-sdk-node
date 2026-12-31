@@ -6,6 +6,8 @@ interface NativeModuleInterface {
     uniffi_mindoodb_rn_fn_free_filereader(ptr: bigint, uniffi_out_err: UniffiRustCallStatus): void;
     uniffi_mindoodb_rn_fn_clone_filewriter(ptr: bigint, uniffi_out_err: UniffiRustCallStatus): bigint;
     uniffi_mindoodb_rn_fn_free_filewriter(ptr: bigint, uniffi_out_err: UniffiRustCallStatus): void;
+    uniffi_mindoodb_rn_fn_clone_messages(ptr: bigint, uniffi_out_err: UniffiRustCallStatus): bigint;
+    uniffi_mindoodb_rn_fn_free_messages(ptr: bigint, uniffi_out_err: UniffiRustCallStatus): void;
     uniffi_mindoodb_rn_fn_clone_mindoo(ptr: bigint, uniffi_out_err: UniffiRustCallStatus): bigint;
     uniffi_mindoodb_rn_fn_free_mindoo(ptr: bigint, uniffi_out_err: UniffiRustCallStatus): void;
     uniffi_mindoodb_rn_fn_clone_syncrun(ptr: bigint, uniffi_out_err: UniffiRustCallStatus): bigint;
@@ -34,6 +36,8 @@ interface NativeModuleInterface {
     uniffi_mindoodb_rn_fn_method_filewriter_cancel(uniffiSelf: bigint, uniffi_out_err: UniffiRustCallStatus, uniffi_signal: AbortSignal | undefined): Promise<void>;
     uniffi_mindoodb_rn_fn_method_filewriter_finish(uniffiSelf: bigint, uniffi_out_err: UniffiRustCallStatus, uniffi_signal: AbortSignal | undefined): Promise<Uint8Array>;
     uniffi_mindoodb_rn_fn_method_filewriter_write(uniffiSelf: bigint, bytes: Uint8Array, uniffi_out_err: UniffiRustCallStatus, uniffi_signal: AbortSignal | undefined): Promise<void>;
+    uniffi_mindoodb_rn_fn_method_messages_next(uniffiSelf: bigint, uniffi_out_err: UniffiRustCallStatus, uniffi_signal: AbortSignal | undefined): Promise<Uint8Array>;
+    uniffi_mindoodb_rn_fn_method_messages_stop(uniffiSelf: bigint, uniffi_out_err: UniffiRustCallStatus, uniffi_signal: AbortSignal | undefined): Promise<void>;
     uniffi_mindoodb_rn_fn_method_mindoo_add_file(uniffiSelf: bigint, db: Uint8Array, id: Uint8Array, name: Uint8Array, mimeType: Uint8Array, bytes: Uint8Array, uniffi_out_err: UniffiRustCallStatus, uniffi_signal: AbortSignal | undefined): Promise<Uint8Array>;
     uniffi_mindoodb_rn_fn_method_mindoo_add_file_from(uniffiSelf: bigint, db: Uint8Array, id: Uint8Array, name: Uint8Array, mimeType: Uint8Array, path: Uint8Array, uniffi_out_err: UniffiRustCallStatus, uniffi_signal: AbortSignal | undefined): Promise<Uint8Array>;
     uniffi_mindoodb_rn_fn_method_mindoo_add_own_device(uniffiSelf: bigint, request: Uint8Array, uniffi_out_err: UniffiRustCallStatus, uniffi_signal: AbortSignal | undefined): Promise<void>;
@@ -42,6 +46,7 @@ interface NativeModuleInterface {
     uniffi_mindoodb_rn_fn_method_mindoo_can_add_devices(uniffiSelf: bigint, uniffi_out_err: UniffiRustCallStatus, uniffi_signal: AbortSignal | undefined): Promise<number>;
     uniffi_mindoodb_rn_fn_method_mindoo_cancel_sync(uniffiSelf: bigint, uniffi_out_err: UniffiRustCallStatus): void;
     uniffi_mindoodb_rn_fn_method_mindoo_change_doc(uniffiSelf: bigint, db: Uint8Array, id: Uint8Array, update: Uint8Array, uniffi_out_err: UniffiRustCallStatus, uniffi_signal: AbortSignal | undefined): Promise<void>;
+    uniffi_mindoodb_rn_fn_method_mindoo_change_docs(uniffiSelf: bigint, db: Uint8Array, updates: Uint8Array, uniffi_out_err: UniffiRustCallStatus, uniffi_signal: AbortSignal | undefined): Promise<Uint8Array>;
     uniffi_mindoodb_rn_fn_method_mindoo_change_password(uniffiSelf: bigint, old: Uint8Array, next: Uint8Array, uniffi_out_err: UniffiRustCallStatus, uniffi_signal: AbortSignal | undefined): Promise<void>;
     uniffi_mindoodb_rn_fn_method_mindoo_changes(uniffiSelf: bigint, db: Uint8Array, uniffi_out_err: UniffiRustCallStatus, uniffi_signal: AbortSignal | undefined): Promise<bigint>;
     uniffi_mindoodb_rn_fn_method_mindoo_changes_since(uniffiSelf: bigint, db: Uint8Array, after: Uint8Array, limit: number, uniffi_out_err: UniffiRustCallStatus, uniffi_signal: AbortSignal | undefined): Promise<Uint8Array>;
@@ -76,6 +81,7 @@ interface NativeModuleInterface {
     uniffi_mindoodb_rn_fn_method_mindoo_is_direct(uniffiSelf: bigint, uniffi_out_err: UniffiRustCallStatus): number;
     uniffi_mindoodb_rn_fn_method_mindoo_join_requests(uniffiSelf: bigint, uniffi_out_err: UniffiRustCallStatus, uniffi_signal: AbortSignal | undefined): Promise<Uint8Array>;
     uniffi_mindoodb_rn_fn_method_mindoo_label(uniffiSelf: bigint, uniffi_out_err: UniffiRustCallStatus, uniffi_signal: AbortSignal | undefined): Promise<Uint8Array>;
+    uniffi_mindoodb_rn_fn_method_mindoo_live_messages(uniffiSelf: bigint, db: Uint8Array, key: Uint8Array, uniffi_out_err: UniffiRustCallStatus, uniffi_signal: AbortSignal | undefined): Promise<bigint>;
     uniffi_mindoodb_rn_fn_method_mindoo_manage(uniffiSelf: bigint, request: Uint8Array, uniffi_out_err: UniffiRustCallStatus, uniffi_signal: AbortSignal | undefined): Promise<Uint8Array>;
     uniffi_mindoodb_rn_fn_method_mindoo_open_file(uniffiSelf: bigint, db: Uint8Array, id: Uint8Array, file: Uint8Array, uniffi_out_err: UniffiRustCallStatus, uniffi_signal: AbortSignal | undefined): Promise<bigint>;
     uniffi_mindoodb_rn_fn_method_mindoo_own_devices(uniffiSelf: bigint, uniffi_out_err: UniffiRustCallStatus, uniffi_signal: AbortSignal | undefined): Promise<Uint8Array>;
@@ -99,6 +105,7 @@ interface NativeModuleInterface {
     uniffi_mindoodb_rn_fn_method_mindoo_tenant_id(uniffiSelf: bigint, uniffi_out_err: UniffiRustCallStatus): Uint8Array;
     uniffi_mindoodb_rn_fn_method_mindoo_text(uniffiSelf: bigint, db: Uint8Array, id: Uint8Array, field: Uint8Array, uniffi_out_err: UniffiRustCallStatus, uniffi_signal: AbortSignal | undefined): Promise<Uint8Array>;
     uniffi_mindoodb_rn_fn_method_mindoo_undelete_doc(uniffiSelf: bigint, db: Uint8Array, id: Uint8Array, uniffi_out_err: UniffiRustCallStatus, uniffi_signal: AbortSignal | undefined): Promise<void>;
+    uniffi_mindoodb_rn_fn_method_mindoo_undelete_docs(uniffiSelf: bigint, db: Uint8Array, ids: Uint8Array, uniffi_out_err: UniffiRustCallStatus, uniffi_signal: AbortSignal | undefined): Promise<Uint8Array>;
     uniffi_mindoodb_rn_fn_method_mindoo_update_doc(uniffiSelf: bigint, db: Uint8Array, id: Uint8Array, fields: Uint8Array, uniffi_out_err: UniffiRustCallStatus, uniffi_signal: AbortSignal | undefined): Promise<void>;
     uniffi_mindoodb_rn_fn_method_mindoo_view(uniffiSelf: bigint, db: Uint8Array, design: Uint8Array, page: Uint8Array, uniffi_out_err: UniffiRustCallStatus, uniffi_signal: AbortSignal | undefined): Promise<Uint8Array>;
     uniffi_mindoodb_rn_fn_method_mindoo_view_changes(uniffiSelf: bigint, db: Uint8Array, design: Uint8Array, uniffi_out_err: UniffiRustCallStatus, uniffi_signal: AbortSignal | undefined): Promise<bigint>;
@@ -131,6 +138,8 @@ interface NativeModuleInterface {
     uniffi_mindoodb_rn_checksum_method_filewriter_cancel(): number;
     uniffi_mindoodb_rn_checksum_method_filewriter_finish(): number;
     uniffi_mindoodb_rn_checksum_method_filewriter_write(): number;
+    uniffi_mindoodb_rn_checksum_method_messages_next(): number;
+    uniffi_mindoodb_rn_checksum_method_messages_stop(): number;
     uniffi_mindoodb_rn_checksum_method_mindoo_add_file(): number;
     uniffi_mindoodb_rn_checksum_method_mindoo_add_file_from(): number;
     uniffi_mindoodb_rn_checksum_method_mindoo_add_own_device(): number;
@@ -139,6 +148,7 @@ interface NativeModuleInterface {
     uniffi_mindoodb_rn_checksum_method_mindoo_can_add_devices(): number;
     uniffi_mindoodb_rn_checksum_method_mindoo_cancel_sync(): number;
     uniffi_mindoodb_rn_checksum_method_mindoo_change_doc(): number;
+    uniffi_mindoodb_rn_checksum_method_mindoo_change_docs(): number;
     uniffi_mindoodb_rn_checksum_method_mindoo_change_password(): number;
     uniffi_mindoodb_rn_checksum_method_mindoo_changes(): number;
     uniffi_mindoodb_rn_checksum_method_mindoo_changes_since(): number;
@@ -173,6 +183,7 @@ interface NativeModuleInterface {
     uniffi_mindoodb_rn_checksum_method_mindoo_is_direct(): number;
     uniffi_mindoodb_rn_checksum_method_mindoo_join_requests(): number;
     uniffi_mindoodb_rn_checksum_method_mindoo_label(): number;
+    uniffi_mindoodb_rn_checksum_method_mindoo_live_messages(): number;
     uniffi_mindoodb_rn_checksum_method_mindoo_manage(): number;
     uniffi_mindoodb_rn_checksum_method_mindoo_open_file(): number;
     uniffi_mindoodb_rn_checksum_method_mindoo_own_devices(): number;
@@ -196,6 +207,7 @@ interface NativeModuleInterface {
     uniffi_mindoodb_rn_checksum_method_mindoo_tenant_id(): number;
     uniffi_mindoodb_rn_checksum_method_mindoo_text(): number;
     uniffi_mindoodb_rn_checksum_method_mindoo_undelete_doc(): number;
+    uniffi_mindoodb_rn_checksum_method_mindoo_undelete_docs(): number;
     uniffi_mindoodb_rn_checksum_method_mindoo_update_doc(): number;
     uniffi_mindoodb_rn_checksum_method_mindoo_view(): number;
     uniffi_mindoodb_rn_checksum_method_mindoo_view_changes(): number;

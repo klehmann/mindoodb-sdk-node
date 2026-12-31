@@ -45,6 +45,16 @@ const DEFINITIONS = {
             ret: FfiType.Void,
             hasRustCallStatus: true,
         },
+        "uniffi_mindoodb_rn_fn_clone_messages": {
+            args: [FfiType.Handle],
+            ret: FfiType.Handle,
+            hasRustCallStatus: true,
+        },
+        "uniffi_mindoodb_rn_fn_free_messages": {
+            args: [FfiType.Handle],
+            ret: FfiType.Void,
+            hasRustCallStatus: true,
+        },
         "uniffi_mindoodb_rn_fn_clone_mindoo": {
             args: [FfiType.Handle],
             ret: FfiType.Handle,
@@ -203,6 +213,18 @@ const DEFINITIONS = {
             hasRustCallStatus: false,
             async: { poll: "ffi_mindoodb_rn_rust_future_poll_void", cancel: "ffi_mindoodb_rn_rust_future_cancel_void", complete: "ffi_mindoodb_rn_rust_future_complete_void", free: "ffi_mindoodb_rn_rust_future_free_void", ret: FfiType.Void },
         },
+        "uniffi_mindoodb_rn_fn_method_messages_next": {
+            args: [FfiType.Handle],
+            ret: FfiType.Handle,
+            hasRustCallStatus: false,
+            async: { poll: "ffi_mindoodb_rn_rust_future_poll_rust_buffer", cancel: "ffi_mindoodb_rn_rust_future_cancel_rust_buffer", complete: "ffi_mindoodb_rn_rust_future_complete_rust_buffer", free: "ffi_mindoodb_rn_rust_future_free_rust_buffer", ret: FfiType.RustBuffer },
+        },
+        "uniffi_mindoodb_rn_fn_method_messages_stop": {
+            args: [FfiType.Handle],
+            ret: FfiType.Handle,
+            hasRustCallStatus: false,
+            async: { poll: "ffi_mindoodb_rn_rust_future_poll_void", cancel: "ffi_mindoodb_rn_rust_future_cancel_void", complete: "ffi_mindoodb_rn_rust_future_complete_void", free: "ffi_mindoodb_rn_rust_future_free_void", ret: FfiType.Void },
+        },
         "uniffi_mindoodb_rn_fn_method_mindoo_add_file": {
             args: [FfiType.Handle, FfiType.RustBuffer, FfiType.RustBuffer, FfiType.RustBuffer, FfiType.RustBuffer, FfiType.RustBuffer],
             ret: FfiType.Handle,
@@ -249,6 +271,12 @@ const DEFINITIONS = {
             ret: FfiType.Handle,
             hasRustCallStatus: false,
             async: { poll: "ffi_mindoodb_rn_rust_future_poll_void", cancel: "ffi_mindoodb_rn_rust_future_cancel_void", complete: "ffi_mindoodb_rn_rust_future_complete_void", free: "ffi_mindoodb_rn_rust_future_free_void", ret: FfiType.Void },
+        },
+        "uniffi_mindoodb_rn_fn_method_mindoo_change_docs": {
+            args: [FfiType.Handle, FfiType.RustBuffer, FfiType.RustBuffer],
+            ret: FfiType.Handle,
+            hasRustCallStatus: false,
+            async: { poll: "ffi_mindoodb_rn_rust_future_poll_rust_buffer", cancel: "ffi_mindoodb_rn_rust_future_cancel_rust_buffer", complete: "ffi_mindoodb_rn_rust_future_complete_rust_buffer", free: "ffi_mindoodb_rn_rust_future_free_rust_buffer", ret: FfiType.RustBuffer },
         },
         "uniffi_mindoodb_rn_fn_method_mindoo_change_password": {
             args: [FfiType.Handle, FfiType.RustBuffer, FfiType.RustBuffer],
@@ -451,6 +479,12 @@ const DEFINITIONS = {
             hasRustCallStatus: false,
             async: { poll: "ffi_mindoodb_rn_rust_future_poll_rust_buffer", cancel: "ffi_mindoodb_rn_rust_future_cancel_rust_buffer", complete: "ffi_mindoodb_rn_rust_future_complete_rust_buffer", free: "ffi_mindoodb_rn_rust_future_free_rust_buffer", ret: FfiType.RustBuffer },
         },
+        "uniffi_mindoodb_rn_fn_method_mindoo_live_messages": {
+            args: [FfiType.Handle, FfiType.RustBuffer, FfiType.RustBuffer],
+            ret: FfiType.Handle,
+            hasRustCallStatus: false,
+            async: { poll: "ffi_mindoodb_rn_rust_future_poll_u64", cancel: "ffi_mindoodb_rn_rust_future_cancel_u64", complete: "ffi_mindoodb_rn_rust_future_complete_u64", free: "ffi_mindoodb_rn_rust_future_free_u64", ret: FfiType.Handle },
+        },
         "uniffi_mindoodb_rn_fn_method_mindoo_manage": {
             args: [FfiType.Handle, FfiType.RustBuffer],
             ret: FfiType.Handle,
@@ -586,6 +620,12 @@ const DEFINITIONS = {
             ret: FfiType.Handle,
             hasRustCallStatus: false,
             async: { poll: "ffi_mindoodb_rn_rust_future_poll_void", cancel: "ffi_mindoodb_rn_rust_future_cancel_void", complete: "ffi_mindoodb_rn_rust_future_complete_void", free: "ffi_mindoodb_rn_rust_future_free_void", ret: FfiType.Void },
+        },
+        "uniffi_mindoodb_rn_fn_method_mindoo_undelete_docs": {
+            args: [FfiType.Handle, FfiType.RustBuffer, FfiType.RustBuffer],
+            ret: FfiType.Handle,
+            hasRustCallStatus: false,
+            async: { poll: "ffi_mindoodb_rn_rust_future_poll_rust_buffer", cancel: "ffi_mindoodb_rn_rust_future_cancel_rust_buffer", complete: "ffi_mindoodb_rn_rust_future_complete_rust_buffer", free: "ffi_mindoodb_rn_rust_future_free_rust_buffer", ret: FfiType.RustBuffer },
         },
         "uniffi_mindoodb_rn_fn_method_mindoo_update_doc": {
             args: [FfiType.Handle, FfiType.RustBuffer, FfiType.RustBuffer, FfiType.RustBuffer],
@@ -756,6 +796,16 @@ const DEFINITIONS = {
             ret: FfiType.UInt16,
             hasRustCallStatus: false,
         },
+        "uniffi_mindoodb_rn_checksum_method_messages_next": {
+            args: [],
+            ret: FfiType.UInt16,
+            hasRustCallStatus: false,
+        },
+        "uniffi_mindoodb_rn_checksum_method_messages_stop": {
+            args: [],
+            ret: FfiType.UInt16,
+            hasRustCallStatus: false,
+        },
         "uniffi_mindoodb_rn_checksum_method_mindoo_add_file": {
             args: [],
             ret: FfiType.UInt16,
@@ -792,6 +842,11 @@ const DEFINITIONS = {
             hasRustCallStatus: false,
         },
         "uniffi_mindoodb_rn_checksum_method_mindoo_change_doc": {
+            args: [],
+            ret: FfiType.UInt16,
+            hasRustCallStatus: false,
+        },
+        "uniffi_mindoodb_rn_checksum_method_mindoo_change_docs": {
             args: [],
             ret: FfiType.UInt16,
             hasRustCallStatus: false,
@@ -966,6 +1021,11 @@ const DEFINITIONS = {
             ret: FfiType.UInt16,
             hasRustCallStatus: false,
         },
+        "uniffi_mindoodb_rn_checksum_method_mindoo_live_messages": {
+            args: [],
+            ret: FfiType.UInt16,
+            hasRustCallStatus: false,
+        },
         "uniffi_mindoodb_rn_checksum_method_mindoo_manage": {
             args: [],
             ret: FfiType.UInt16,
@@ -1077,6 +1137,11 @@ const DEFINITIONS = {
             hasRustCallStatus: false,
         },
         "uniffi_mindoodb_rn_checksum_method_mindoo_undelete_doc": {
+            args: [],
+            ret: FfiType.UInt16,
+            hasRustCallStatus: false,
+        },
+        "uniffi_mindoodb_rn_checksum_method_mindoo_undelete_docs": {
             args: [],
             ret: FfiType.UInt16,
             hasRustCallStatus: false,
